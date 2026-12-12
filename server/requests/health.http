@@ -1,0 +1,2 @@
+### Health check (REST Client extension: click "Send Request")
+GET http://localhost:5000/api/health
