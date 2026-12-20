@@ -5,3 +5,4 @@ build/
 coverage/
 .DS_Store
 server/requests/auth.http
+*:Zone.Identifier
