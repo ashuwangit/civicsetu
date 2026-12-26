@@ -8,11 +8,13 @@ const serviceSchema = new mongoose.Schema({
     {
       _id: false,
       key: String,
-      label: String,
+      labelNe: String,
+      labelEn: String,
       required: { type: Boolean, default: true },
     },
   ],
-  daoGuidance: { type: String, default: "" },
+  daoGuidanceNe: { type: String, default: "" },
+  daoGuidanceEn: { type: String, default: "" },
   isActive: { type: Boolean, default: true },
 });
 
