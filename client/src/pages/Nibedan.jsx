@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Nibedan() {
@@ -11,14 +12,15 @@ export default function Nibedan() {
 
   const change = (key, value) => setDetails({ ...details, [key]: value });
 
-  // a text box, written once and reused (names and tole: Nepali only)
-  const field = (key, ne, en) => (
+  // one text box, reused. "example" is the grey placeholder
+  const field = (key, ne, en, example) => (
     <label key={key}>
       {t(ne, en)}
       <input
         value={details[key] || ""}
         onChange={(e) => change(key, e.target.value)}
         required
+        placeholder={example}
         pattern={key === "birthDate" ? undefined : "[\\u0900-\\u097F ]+"}
         title={t("नेपालीमा लेख्नुहोस्", "Please type in Nepali")}
       />
@@ -43,37 +45,38 @@ export default function Nibedan() {
     }
   }
 
-  const select = { display: "block", width: "100%", padding: 10, marginTop: 6 };
-
   return (
-    <div className="card">
+    <div className="card nibedan">
+      <Link to="/">← {t("मुख्य पृष्ठ", "Home")}</Link>
       <h1>{t("निवेदन तयार गर्नुहोस्", "Create nibedan")}</h1>
+      <h2>{t("कृपया नाम र टोल नेपालीमा लेख्नुहोस्।", "Please write names and tole in Nepali.")}</h2>
+
       <form onSubmit={handleSubmit}>
         <label>
           {t("सेवा", "Service")}
-          <select style={select} value={serviceCode}
+          <select value={serviceCode}
             onChange={(e) => { setServiceCode(e.target.value); setLetter(""); }}>
             <option value="NAGARIKTA_SIFARIS">{t("नागरिकता सिफारिस", "Citizenship")}</option>
             <option value="JANMA_DARTA_SIFARIS">{t("जन्म दर्ता सिफारिस", "Birth registration")}</option>
           </select>
         </label>
-        {field("name", "निवेदकको नाम", "Applicant's name")}
-        {isCitizen && field("fatherName", "बुबाको नाम", "Father's name")}
-        {!isCitizen && field("childName", "बच्चाको नाम", "Child's name")}
-        {!isCitizen && field("birthDate", "जन्म मिति (वि.सं.)", "Birth date (BS)")}
-        {field("address", "टोल", "Tole")}
+        {field("name", "निवेदकको नाम", "Applicant's name", "जस्तै: सीता शर्मा")}
+        {isCitizen && field("fatherName", "बुबाको नाम", "Father's name", "जस्तै: रामप्रसाद शर्मा")}
+        {!isCitizen && field("childName", "बच्चाको नाम", "Child's name", "जस्तै: आरव शर्मा")}
+        {!isCitizen && field("birthDate", "जन्म मिति (वि.सं.)", "Birth date (BS)", "2083-05-10")}
+        {field("address", "टोल", "Tole", "जस्तै: शान्ति टोल")}
         <label>
           {isCitizen ? t("लिङ्ग", "Gender") : t("बच्चाको लिङ्ग", "Child's gender")}
-          <select style={select} value={details.gender}
-            onChange={(e) => change("gender", e.target.value)}>
+          <select value={details.gender} onChange={(e) => change("gender", e.target.value)}>
             <option value="female">{t("महिला", "Female")}</option>
             <option value="male">{t("पुरुष", "Male")}</option>
           </select>
         </label>
         <button type="submit">{t("निवेदन बनाउनुहोस्", "Generate letter")}</button>
       </form>
+
       {error && <p className="error">{t("निवेदन बन्न सकेन।", "Could not create the letter.")}</p>}
-      {letter && <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit" }}>{letter}</pre>}
+      {letter && <pre className="letter">{letter}</pre>}
     </div>
   );
 }
