@@ -49,3 +49,55 @@ form button {
 }
 
 .error { padding: 10px; color: #a11212; background: #fdecec; border-radius: 6px; }
+
+/* ---------- Nibedan page ---------- */
+.card.nibedan {
+  max-width: 640px;
+  margin: 12px auto 32px;
+  border-top: none;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(31, 78, 156, 0.15);
+}
+.nibedan a { color: #1f4e9c; text-decoration: none; font-weight: 600; }
+
+.nibedan h1, .nibedan h2 { margin: 0 -28px; padding: 0 28px; background: #1f4e9c; color: white; }
+.nibedan h1 { margin-top: 14px; padding-top: 18px; line-height: 1.4; }
+.nibedan h2 { margin-bottom: 22px; padding-bottom: 18px; font-size: 14px; color: #dbe6fb; }
+
+.nibedan form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.nibedan label { margin: 0; font-size: 14px; }
+.nibedan form > label:first-child, .nibedan form button { grid-column: 1 / -1; }
+
+.nibedan input, .nibedan select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  font-size: 15px;
+  background: #f8faff;
+  border: 1px solid #d5ddec;
+  border-radius: 10px;
+}
+.nibedan input:focus, .nibedan select:focus {
+  outline: none;
+  background: white;
+  border-color: #1f4e9c;
+  box-shadow: 0 0 0 3px rgba(31, 78, 156, 0.18);
+}
+.nibedan form button { border-radius: 10px; font-weight: 600; transition: 0.2s; }
+.nibedan form button:hover { background: #163b7a; transform: translateY(-2px); }
+
+.letter {
+  margin-top: 22px;
+  padding: 28px;
+  white-space: pre-wrap;
+  font: 17px/1.8 "Noto Sans Devanagari", sans-serif;
+  background: #fffdf7;
+  border: 1px solid #e5dcc3;
+  border-left: 5px solid #c8102e;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .nibedan form { grid-template-columns: 1fr; }
+}
