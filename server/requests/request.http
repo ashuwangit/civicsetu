@@ -1,0 +1,14 @@
+POST http://localhost:5000/api/requests
+Content-Type: application/json
+
+{
+  "serviceCode": "NAGARIKTA_SIFARIS",
+  "phone": "9800000000",
+  "details": {
+    "name": "सीता शर्मा",
+    "fatherName": "रामप्रसाद शर्मा",
+    "address": "शान्ति टोल",
+    "gender": "female"
+  },
+  "checkedDocs": ["photos", "birthCert", "parentCitizenship"]
+}
