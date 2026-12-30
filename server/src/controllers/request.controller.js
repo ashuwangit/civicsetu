@@ -61,3 +61,43 @@ exports.createRequest = async (req, res, next) => {
     next(err);
   }
 };
+
+// ---------- TRACKING (new part) ----------
+
+// What the citizen should do next, for each status
+function nextStep(status, service) {
+  if (status === "submitted") {
+    return {
+      ne: "तपाईंको निवेदन प्राप्त भयो। दर्ता हुन पर्खनुहोस्।",
+      en: "Your application is received. Please wait for Darta registration.",
+    };
+  }
+  if (status === "darta_registered") {
+    return {
+      ne: "तपाईंको निवेदन दर्ता भयो। चलानी हुन पर्खनुहोस्।",
+      en: "Your application is registered. Please wait for the Chalani.",
+    };
+  }
+  return { ne: service.daoGuidanceNe, en: service.daoGuidanceEn };
+}
+
+// One message for every failure, so nobody can guess which part was wrong
+const NOT_FOUND = "No application found. Check your token and phone digits.";
+
+exports.trackRequest = async (req, res, next) => {
+  try {
+    // 1. Read the input
+    const token = String(req.body?.token || "").trim().toUpperCase();
+    const phoneLast4 = String(req.body?.phoneLast4 || "").trim();
+
+    // 2. Find the application (both values must match)
+    const request = await Request.findOne({ token, phoneLast4 }).populate("serviceId");
+    if (!request) return res.status(404).json({ message: NOT_FOUND });
+
+    // 3. Send only the status and next step (no name, no address)
+    const step = nextStep(request.status, request.serviceId);
+    res.json({ status: request.status, nextNe: step.ne, nextEn: step.en });
+  } catch (err) {
+    next(err);
+  }
+};

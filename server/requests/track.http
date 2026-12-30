@@ -1,0 +1,7 @@
+POST http://localhost:5000/api/requests/track
+Content-Type: application/json
+
+{
+  "token": "CS-2083-W2-UFNU8C",
+  "phoneLast4": "0000"
+}
