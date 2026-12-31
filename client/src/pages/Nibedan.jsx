@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import SubmitBox from "./SubmitBox";
 
 export default function Nibedan() {
   const { t } = useLanguage();
@@ -77,6 +78,7 @@ export default function Nibedan() {
 
       {error && <p className="error">{t("निवेदन बन्न सकेन।", "Could not create the letter.")}</p>}
       {letter && <pre className="letter">{letter}</pre>}
+      {letter && <SubmitBox serviceCode={serviceCode} details={details} />}
     </div>
   );
 }
