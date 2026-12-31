@@ -6,6 +6,7 @@ const authRoutes = require("./routes/auth.routes");
 const serviceRoutes = require("./routes/service.routes");
 const nibedanRoutes = require("./routes/nibedan.routes");
 const requestRoutes = require("./routes/request.routes");
+const staffRoutes = require("./routes/staff.routes");
 
 const app = express();
 app.use(helmet());
@@ -21,6 +22,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/nibedan", nibedanRoutes);
 app.use("/api/requests", requestRoutes);
+app.use("/api/staff", staffRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);
