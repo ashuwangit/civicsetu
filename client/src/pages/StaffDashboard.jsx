@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
+import StaffRequests from "./StaffRequests";
 
 export default function StaffDashboard() {
   const { user, signOut } = useAuth();
@@ -35,6 +36,7 @@ export default function StaffDashboard() {
       <button style={buttonStyle} onClick={handleSignOut}>
         {t("बाहिरिनुहोस्", "Sign out")}
       </button>
+      <StaffRequests />
     </div>
   );
 }

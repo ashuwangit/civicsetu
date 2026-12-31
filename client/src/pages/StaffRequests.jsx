@@ -1,0 +1,63 @@
+import { useEffect, useState } from "react";
+import api from "../services/api";
+import { useLanguage } from "../context/LanguageContext";
+
+export default function StaffRequests() {
+  const { t } = useLanguage();
+  const [requests, setRequests] = useState([]);
+  const [error, setError] = useState("");
+
+  // get the applications from the server
+  async function load() {
+    try {
+      const res = await api.get("/staff/requests");
+      setRequests(res.data);
+    } catch {
+      setError(t("सूची ल्याउन सकिएन।", "Could not load the list."));
+    }
+  }
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  // type is "darta" or "chalani"
+  async function register(id, type) {
+    setError("");
+    try {
+      await api.post(`/staff/requests/${id}/${type}`);
+    } catch {
+      setError(t("दर्ता गर्न सकिएन।", "Could not register."));
+    }
+    load();
+  }
+
+  return (
+    <div style={{ marginTop: 20 }}>
+      <h2>{t("निवेदनहरू", "Applications")}</h2>
+      {error && <p className="error">{error}</p>}
+      {requests.map((r) => (
+        <div key={r._id} style={{ borderTop: "1px solid #d5ddec", padding: "10px 0" }}>
+          <strong>{r.applicantName}</strong>
+          <br />
+          {r.serviceId && t(r.serviceId.nameNe, r.serviceId.nameEn)}
+          <br />
+          <small>{r.token}</small>
+          <br />
+          {r.dartaNo && <span>{t("दर्ता नं.", "Darta no.")} {r.dartaNo} </span>}
+          {r.chalaniNo && <span>{t("चलानी नं.", "Chalani no.")} {r.chalaniNo}</span>}
+          {r.status === "submitted" && (
+            <button onClick={() => register(r._id, "darta")}>
+              {t("दर्ता गर्नुहोस्", "Register Darta")}
+            </button>
+          )}
+          {r.status === "darta_registered" && (
+            <button onClick={() => register(r._id, "chalani")}>
+              {t("चलानी गर्नुहोस्", "Issue Chalani")}
+            </button>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
