@@ -6,7 +6,7 @@ const { nextNumber } = require("../services/counter");
 exports.listRequests = async (req, res, next) => {
   try {
     const requests = await Request.find({ wardNo: req.user.wardNo })
-      .select("token applicantName status dartaNo chalaniNo createdAt serviceId")
+      .select("token applicantName status dartaNo chalaniNo createdAt serviceId nibedanText")
       .populate("serviceId", "nameNe nameEn")
       .sort({ createdAt: -1 })
       .limit(100);

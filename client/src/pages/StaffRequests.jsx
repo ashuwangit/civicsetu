@@ -43,6 +43,7 @@ export default function StaffRequests() {
           {r.serviceId && t(r.serviceId.nameNe, r.serviceId.nameEn)}
           <br />
           <small>{r.token}</small>
+          <details><summary>{t("निवेदन हेर्नुहोस्", "View letter")}</summary><pre className="letter">{r.nibedanText}</pre></details>
           <br />
           {r.dartaNo && <span>{t("दर्ता नं.", "Darta no.")} {r.dartaNo} </span>}
           {r.chalaniNo && <span>{t("चलानी नं.", "Chalani no.")} {r.chalaniNo}</span>}
