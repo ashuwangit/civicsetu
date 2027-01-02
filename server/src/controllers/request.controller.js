@@ -78,6 +78,12 @@ function nextStep(status, service) {
       en: "Your application is registered. Please wait for the Chalani.",
     };
   }
+  if (status === "approved") {
+    return {
+      ne: "तपाईंको निवेदन स्वीकृत भयो। चलानी हुन पर्खनुहोस्।",
+      en: "Your application is approved. Please wait for the Chalani.",
+    };
+  }
   return { ne: service.daoGuidanceNe, en: service.daoGuidanceEn };
 }
 

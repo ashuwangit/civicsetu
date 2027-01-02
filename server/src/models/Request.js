@@ -11,7 +11,7 @@ const requestSchema = new mongoose.Schema(
     nibedanText: { type: String, default: "" },
     status: {
       type: String,
-      enum: ["submitted", "darta_registered", "chalani_issued"],
+      enum: ["submitted", "darta_registered", "approved", "chalani_issued"],
       default: "submitted",
     },
     dartaNo: Number,

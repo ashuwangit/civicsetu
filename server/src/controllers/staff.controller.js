@@ -47,4 +47,26 @@ const register = (type, fromStatus, toStatus) => async (req, res, next) => {
 };
 
 exports.registerDarta = register("darta", "submitted", "darta_registered");
-exports.issueChalani = register("chalani", "darta_registered", "chalani_issued");
+exports.issueChalani = register("chalani", "approved", "chalani_issued");
+
+// Admin records that the Ward Chair has signed the paper
+exports.approveRequest = async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: "Wrong id" });
+    }
+    const request = await Request.findOneAndUpdate(
+      { _id: req.params.id, wardNo: req.user.wardNo, status: "darta_registered" },
+      {
+        status: "approved",
+        handledBy: req.user.id,
+        $push: { statusHistory: { status: "approved", by: req.user.id } },
+      },
+      { returnDocument: "after" }
+    );
+    if (!request) return res.status(409).json({ message: "Already done or not found" });
+    res.json({ status: request.status });
+  } catch (err) {
+    next(err);
+  }
+};
