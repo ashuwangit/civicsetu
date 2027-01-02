@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 
-export default function SubmitBox({ serviceCode, details }) {
+export default function SubmitBox({ serviceCode, details, phone }) {
   const { t } = useLanguage();
   const [docs, setDocs] = useState([]);
   const [checked, setChecked] = useState([]);
-  const [phone, setPhone] = useState("");
   const [token, setToken] = useState("");
   const [error, setError] = useState("");
 
@@ -66,17 +65,6 @@ export default function SubmitBox({ serviceCode, details }) {
           {t(d.labelNe, d.labelEn)}
         </label>
       ))}
-      <label>
-        {t("फोन नम्बर", "Phone number")}
-        <input
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          required
-          maxLength={10}
-          pattern="[0-9]{10}"
-          placeholder="9800000000"
-        />
-      </label>
       <button type="submit" disabled={!allTicked} style={{ marginTop: 14, opacity: allTicked ? 1 : 0.5 }}>
         {t("निवेदन पेश गर्नुहोस्", "Submit application")}
       </button>
