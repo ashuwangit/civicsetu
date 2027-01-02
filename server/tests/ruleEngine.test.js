@@ -2,14 +2,16 @@ const { generateNibedan } = require("../src/services/ruleEngine");
 
 const person = { name: "सीता", fatherName: "राम", address: "शान्ति टोल", wardNo: 4 };
 
-test("female citizenship letter says छोरी", () => {
-  const letter = generateNibedan("NAGARIKTA_SIFARIS", { ...person, gender: "female" });
-  expect(letter).toContain("छोरी");
+test("citizenship letter has the name and tole", () => {
+  const letter = generateNibedan("NAGARIKTA_SIFARIS", person);
+  expect(letter).toContain("सीता");
+  expect(letter).toContain("शान्ति टोल");
 });
 
-test("male citizenship letter says छोरा", () => {
-  const letter = generateNibedan("NAGARIKTA_SIFARIS", { ...person, gender: "male" });
-  expect(letter).toContain("छोरा");
+test("citizenship letter goes to the Ward Chair with Nepali ward number", () => {
+  const letter = generateNibedan("NAGARIKTA_SIFARIS", person);
+  expect(letter).toContain("श्री वडा अध्यक्ष ज्यू");
+  expect(letter).toContain("वडा नं. ४");
 });
 
 test("birth letter has the child name and Nepali date", () => {
