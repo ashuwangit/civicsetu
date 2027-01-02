@@ -12,6 +12,7 @@ export default function Track() {
   const statusText = {
     submitted: t("पेश भयो", "Submitted"),
     darta_registered: t("दर्ता भयो", "Darta registered"),
+    approved: t("स्वीकृत भयो", "Approved"),
     chalani_issued: t("चलानी भयो", "Chalani issued"),
   };
 

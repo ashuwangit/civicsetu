@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function StaffRequests() {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const [requests, setRequests] = useState([]);
   const [error, setError] = useState("");
 
@@ -21,7 +23,7 @@ export default function StaffRequests() {
     load();
   }, []);
 
-  // type is "darta" or "chalani"
+  // type is "darta", "approve" or "chalani"
   async function register(id, type) {
     setError("");
     try {
@@ -47,12 +49,20 @@ export default function StaffRequests() {
           <br />
           {r.dartaNo && <span>{t("दर्ता नं.", "Darta no.")} {r.dartaNo} </span>}
           {r.chalaniNo && <span>{t("चलानी नं.", "Chalani no.")} {r.chalaniNo}</span>}
-          {r.status === "submitted" && (
+          {r.status === "submitted" && user.role === "clerk" && (
             <button onClick={() => register(r._id, "darta")}>
               {t("दर्ता गर्नुहोस्", "Register Darta")}
             </button>
           )}
-          {r.status === "darta_registered" && (
+          {r.status === "darta_registered" && user.role === "admin" && (
+            <button onClick={() => register(r._id, "approve")}>
+              {t("कागजमा हस्ताक्षर भयो", "Paper signed")}
+            </button>
+          )}
+          {r.status === "darta_registered" && user.role !== "admin" && (
+            <p>{t("अध्यक्षको स्वीकृति पर्खँदै", "Waiting for approval")}</p>
+          )}
+          {r.status === "approved" && user.role === "clerk" && (
             <button onClick={() => register(r._id, "chalani")}>
               {t("चलानी गर्नुहोस्", "Issue Chalani")}
             </button>
